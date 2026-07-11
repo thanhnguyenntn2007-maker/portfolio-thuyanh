@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Portfolio cá nhân | Trần Thùy Anh</title>
+<style>
+:root{
+  --teal-900:#0c2a32; --teal-800:#0f333d; --teal-700:#13414d; --teal-600:#1a5563;
+  --teal-500:#2b7f92; --accent:#4fd1c5; --accent-2:#7ee0d6;
+  --ink:#0d2a31; --muted:#5b7681; --paper:#f3f7f8; --card:#ffffff;
+  --shadow:0 18px 45px rgba(9,40,48,.16);
+  --serif:"Times New Roman",Georgia,serif;
+  --sans:"Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--sans);color:var(--ink);background:var(--paper);line-height:1.6}
+img{max-width:100%}
+a{color:inherit;text-decoration:none}
+
+/* ---------- NAV ---------- */
+.nav{position:sticky;top:0;z-index:50;display:flex;align-items:center;justify-content:space-between;
+  padding:14px 6vw;background:rgba(10,36,44,.86);backdrop-filter:blur(10px);border-bottom:1px solid rgba(255,255,255,.08)}
+.brand{color:#fff;font-weight:700;letter-spacing:.5px;font-size:1.05rem;display:flex;align-items:center;gap:10px}
+.brand .dot{width:11px;height:11px;border-radius:50%;background:var(--accent);box-shadow:0 0 14px var(--accent)}
+.menu{display:flex;gap:6px;flex-wrap:wrap}
+.menu button{font-family:var(--sans);cursor:pointer;border:none;background:transparent;color:#cfe6ea;
+  padding:9px 16px;border-radius:30px;font-size:.96rem;transition:.2s}
+.menu button:hover{color:#fff;background:rgba(255,255,255,.08)}
+.menu button.active{color:#06232b;background:var(--accent);font-weight:600}
+.burger{display:none;background:transparent;border:none;color:#fff;font-size:1.6rem;cursor:pointer}
+
+/* ---------- PAGE SYSTEM ---------- */
+.page{display:none;animation:fade .5s ease}
+.page.show{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.wrap{max-width:1100px;margin:0 auto;padding:64px 6vw}
+
+/* ---------- HERO / HOME ---------- */
+.hero{position:relative;min-height:88vh;display:flex;align-items:center;overflow:hidden;
+  background:radial-gradient(1200px 600px at 78% 20%,#1c5464 0%,var(--teal-800) 45%,var(--teal-900) 100%)}
+.hero .waves{position:absolute;left:0;right:0;bottom:-2px;width:100%;display:block}
+.hero-inner{position:relative;z-index:3;display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center;
+  max-width:1150px;margin:0 auto;padding:60px 6vw;width:100%}
+.hero h1{font-family:var(--serif);color:#fff;font-size:3rem;line-height:1.15;margin-bottom:8px}
+.hero .hi{color:var(--accent-2);font-size:1.3rem;font-weight:600;letter-spacing:.5px;display:block;margin-bottom:6px}
+.hero p{color:#d6ebef;font-size:1.12rem;max-width:520px;margin:18px 0 30px}
+.cta{display:inline-flex;align-items:center;gap:10px;background:var(--accent);color:#06232b;font-weight:700;
+  padding:15px 30px;border-radius:40px;font-size:1.05rem;box-shadow:0 12px 30px rgba(79,209,197,.35);
+  border:none;cursor:pointer;transition:.25s}
+.cta:hover{transform:translateY(-3px);box-shadow:0 18px 40px rgba(79,209,197,.5)}
+.globe-wrap{display:flex;justify-content:center}
+.globe{width:100%;max-width:400px;filter:drop-shadow(0 20px 40px rgba(0,0,0,.35))}
+.globe .grid{stroke:rgba(210,240,244,.55);fill:none}
+.globe .land{fill:rgba(224,244,247,.9)}
+.globe .halo{fill:rgba(79,209,197,.12)}
+.spin{transform-origin:center;animation:spin 60s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* ---------- SECTION HEADINGS ---------- */
+.eyebrow{color:var(--teal-500);font-weight:700;letter-spacing:2px;text-transform:uppercase;font-size:.82rem}
+.h-sec{font-family:var(--serif);font-size:2.3rem;color:var(--ink);margin:6px 0 8px}
+.lead{color:var(--muted);font-size:1.08rem;max-width:760px}
+.bar{width:64px;height:5px;border-radius:5px;background:linear-gradient(90deg,var(--accent),var(--teal-500));margin:16px 0 30px}
+
+/* soft header band on inner pages */
+.band{background:linear-gradient(160deg,#eaf3f4 0%,#dbecef 60%,#cfe6ea 100%);border-bottom:1px solid #d3e6ea}
+
+/* ---------- INFO CARDS (Gioi thieu) ---------- */
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:26px}
+.card{background:var(--card);border-radius:20px;padding:30px;box-shadow:var(--shadow);border:1px solid #e7eff1}
+.card h3{font-family:var(--serif);font-size:1.35rem;color:var(--teal-700);display:flex;align-items:center;gap:12px;margin-bottom:16px}
+.card h3 .ic{width:42px;height:42px;flex:0 0 42px;border-radius:12px;display:grid;place-items:center;
+  background:linear-gradient(135deg,var(--teal-600),var(--teal-500));color:#fff;font-size:1.2rem}
+.ilist{list-style:none}
+.ilist li{position:relative;padding:9px 0 9px 30px;border-bottom:1px dashed #e3ecee;color:#284a52}
+.ilist li:last-child{border-bottom:none}
+.ilist li::before{content:"";position:absolute;left:6px;top:17px;width:9px;height:9px;border-radius:50%;
+  background:var(--accent);box-shadow:0 0 0 4px rgba(79,209,197,.18)}
+.ilist li b{color:var(--teal-700)}
+.full{grid-column:1/-1}
+
+/* ---------- PROJECTS ---------- */
+.proj{display:grid;grid-template-columns:1fr;gap:26px;margin-top:8px}
+.pcard{background:var(--card);border-radius:20px;box-shadow:var(--shadow);border:1px solid #e7eff1;overflow:hidden;
+  display:grid;grid-template-columns:118px 1fr;transition:.25s}
+.pcard:hover{transform:translateY(-4px);box-shadow:0 26px 55px rgba(9,40,48,.22)}
+.pcard .num{background:linear-gradient(160deg,var(--teal-700),var(--teal-500));color:#fff;display:flex;
+  flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:18px 8px}
+.pcard .num .b{font-size:.72rem;letter-spacing:1px;opacity:.85}
+.pcard .num .n{font-family:var(--serif);font-size:2.6rem;line-height:1;font-weight:700;margin-top:2px}
+.pbody{padding:26px 28px}
+.tag{display:inline-block;background:#e6f4f2;color:var(--teal-700);font-weight:600;font-size:.78rem;
+  padding:5px 12px;border-radius:20px;margin-bottom:10px}
+.pbody h3{font-family:var(--serif);font-size:1.4rem;color:var(--ink);margin-bottom:4px}
+.pbody .sub{color:var(--teal-500);font-weight:600;font-size:.95rem;margin-bottom:14px}
+.pmeta{margin:12px 0}
+.pmeta p{margin:7px 0;color:#39555d}
+.pmeta .k{font-weight:700;color:var(--teal-700)}
+.btn-pdf{display:inline-flex;align-items:center;gap:9px;margin-top:12px;background:var(--teal-700);color:#fff;
+  padding:12px 22px;border-radius:30px;font-weight:600;font-size:.95rem;transition:.2s}
+.btn-pdf:hover{background:var(--teal-600);transform:translateY(-2px)}
+.btn-view{margin-left:10px;background:transparent;border:2px solid var(--teal-500);color:var(--teal-700)}
+.btn-view:hover{background:var(--teal-500);color:#fff}
+
+/* ---------- SUMMARY ---------- */
+.sum-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:6px}
+.sbox{background:var(--card);border-radius:18px;padding:26px;box-shadow:var(--shadow);border:1px solid #e7eff1}
+.sbox .emo{font-size:2rem}
+.sbox h4{font-family:var(--serif);color:var(--teal-700);font-size:1.2rem;margin:10px 0 8px}
+.sbox p{color:#425c64;font-size:.98rem}
+.quote{grid-column:1/-1;background:linear-gradient(150deg,var(--teal-700),var(--teal-800));color:#eafcfa;
+  border-radius:22px;padding:40px;text-align:center;box-shadow:var(--shadow);margin-top:4px}
+.quote p{font-family:var(--serif);font-size:1.45rem;line-height:1.5;font-style:italic}
+.quote span{display:block;margin-top:14px;color:var(--accent-2);font-weight:700;font-style:normal}
+
+/* ---------- FOOTER ---------- */
+footer{background:var(--teal-900);color:#a9c9cf;text-align:center;padding:34px 6vw}
+footer b{color:#fff}
+
+/* modal */
+.modal{position:fixed;inset:0;background:rgba(6,20,25,.8);display:none;z-index:100;padding:3vh 3vw}
+.modal.open{display:block}
+.modal-inner{background:#fff;border-radius:14px;height:94vh;display:flex;flex-direction:column;overflow:hidden;max-width:1000px;margin:0 auto}
+.modal-bar{display:flex;justify-content:space-between;align-items:center;padding:12px 18px;background:var(--teal-700);color:#fff}
+.modal-bar button{background:rgba(255,255,255,.15);border:none;color:#fff;padding:8px 16px;border-radius:20px;cursor:pointer}
+.modal iframe{flex:1;border:none;width:100%}
+
+@media(max-width:860px){
+  .hero-inner{grid-template-columns:1fr;text-align:center}
+  .hero p{margin-left:auto;margin-right:auto}
+  .globe-wrap{order:-1}.globe{max-width:280px}
+  .hero h1{font-size:2.3rem}
+  .grid2,.sum-grid{grid-template-columns:1fr}
+  .menu{display:none;position:absolute;top:60px;right:6vw;flex-direction:column;background:var(--teal-800);
+    padding:12px;border-radius:14px;box-shadow:var(--shadow)}
+  .menu.open{display:flex}
+  .burger{display:block}
+  .pcard{grid-template-columns:1fr}
+  .pcard .num{flex-direction:row;gap:10px;padding:12px}
+  .pcard .num .n{font-size:1.6rem}
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="nav">
+  <div class="brand"><span class="dot"></span> PORTFOLIO · TRẦN THÙY ANH</div>
+  <button class="burger" onclick="document.getElementById('menu').classList.toggle('open')">☰</button>
+  <div class="menu" id="menu">
+    <button class="active" data-p="home">Trang chủ</button>
+    <button data-p="about">Giới thiệu</button>
+    <button data-p="projects">Dự án</button>
+    <button data-p="summary">Tổng kết</button>
+  </div>
+</nav>
+
+<!-- ================= HOME ================= -->
+<section class="page show" id="home">
+  <div class="hero">
+    <div class="hero-inner">
+      <div>
+        <span class="hi">Xin chào!</span>
+        <h1>Mình là<br>Trần Thùy Anh</h1>
+        <p>Portfolio này là nơi ghi lại hành trình học tập, các sản phẩm đã thực hiện và những kỹ năng số mình đã tích lũy trong suốt học phần <b>Nhập môn Công nghệ số</b>.</p>
+        <button class="cta" data-p="projects">Khám phá Portfolio →</button>
+      </div>
+      <div class="globe-wrap">
+        <svg class="globe" viewBox="0 0 400 400" xmlns="http://www.w3.org/2000/svg">
+          <circle class="halo" cx="200" cy="200" r="185"/>
+          <g class="spin">
+            <circle class="grid" cx="200" cy="200" r="150" stroke-width="1.4"/>
+            <ellipse class="grid" cx="200" cy="200" rx="60" ry="150" stroke-width="1.1"/>
+            <ellipse class="grid" cx="200" cy="200" rx="112" ry="150" stroke-width="1.1"/>
+            <ellipse class="grid" cx="200" cy="200" rx="150" ry="60" stroke-width="1.1"/>
+            <ellipse class="grid" cx="200" cy="200" rx="150" ry="112" stroke-width="1.1"/>
+            <line class="grid" x1="50" y1="200" x2="350" y2="200" stroke-width="1.1"/>
+            <line class="grid" x1="200" y1="50" x2="200" y2="350" stroke-width="1.1"/>
+            <path class="land" d="M150 120 q20-18 42-8 q18 8 10 26 q-6 14-26 12 q-30-2-26-30z" opacity=".9"/>
+            <path class="land" d="M120 200 q26-8 40 10 q10 16-6 30 q-22 16-40-2 q-14-24 6-38z" opacity=".9"/>
+            <path class="land" d="M232 236 q26-6 34 16 q6 22-18 30 q-26 6-34-16 q-6-24 18-30z" opacity=".9"/>
+            <path class="land" d="M236 118 q22-4 26 14 q2 16-16 20 q-20 2-24-14 q-2-16 14-20z" opacity=".9"/>
+          </g>
+        </svg>
+      </div>
+    </div>
+    <svg class="waves" viewBox="0 0 1440 130" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+      <path fill="#0f333d" d="M0,60 C320,120 520,20 760,60 C1020,104 1200,30 1440,70 L1440,130 L0,130 Z"/>
+      <path fill="#0c2a32" d="M0,86 C300,130 560,50 820,86 C1080,120 1260,70 1440,96 L1440,130 L0,130 Z"/>
+    </svg>
+  </div>
+  <div class="wrap" style="text-align:center;padding-top:52px">
+    <span class="eyebrow">Digital Portfolio</span>
+    <h2 class="h-sec">Hành trình kỹ năng số của mình</h2>
+    <p class="lead" style="margin:0 auto">Trang Portfolio gồm 3 phần chính: <b>Giới thiệu</b> bản thân & mục tiêu học tập, <b>Dự án</b> tổng hợp 6 bài thực hành đã hoàn thành, và <b>Tổng kết</b> những trải nghiệm, bài học rút ra sau học phần.</p>
+  </div>
+</section>
+
+<!-- ================= ABOUT ================= -->
+<section class="page" id="about">
+  <div class="band"><div class="wrap" style="padding-bottom:34px">
+    <span class="eyebrow">01 · Về mình</span>
+    <h2 class="h-sec">Trang Giới thiệu</h2>
+    <div class="bar"></div>
+    <p class="lead">Đôi nét về bản thân, mục tiêu học tập và định hướng phát triển cá nhân của mình trong thời gian tới.</p>
+  </div></div>
+  <div class="wrap" style="padding-top:40px">
+    <div class="grid2">
+      <div class="card">
+        <h3><span class="ic">👤</span> Thông tin cá nhân</h3>
+        <ul class="ilist">
+          <li><b>Họ và tên:</b> Trần Thùy Anh</li>
+          <li><b>Mã sinh viên:</b> 25050855</li>
+          <li><b>Ngành học:</b> Kinh tế và Kinh doanh quốc tế</li>
+          <li><b>Trường:</b> Đại học Kinh tế – ĐHQGHN</li>
+          <li><b>Sở thích:</b> Xem phim, nghe nhạc</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3><span class="ic">🎯</span> Mục tiêu học tập</h3>
+        <ul class="ilist">
+          <li>Tốt nghiệp bằng xuất sắc</li>
+          <li>Có nhiều chứng chỉ ngoại ngữ</li>
+          <li>Không ngừng học hỏi và tích lũy kinh nghiệm</li>
+        </ul>
+      </div>
+      <div class="card full">
+        <h3><span class="ic">🚀</span> Định hướng phát triển cá nhân</h3>
+        <ul class="ilist">
+          <li>Trở thành một nhà kinh tế giỏi, vững chuyên môn và kỹ năng số</li>
+          <li>Vận dụng thành thạo công nghệ và công cụ AI để hỗ trợ học tập, làm việc</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= PROJECTS ================= -->
+<section class="page" id="projects">
+  <div class="band"><div class="wrap" style="padding-bottom:34px">
+    <span class="eyebrow">02 · Sản phẩm học tập</span>
+    <h2 class="h-sec">Trang Dự án</h2>
+    <div class="bar"></div>
+    <p class="lead">Tập hợp và trình bày các bài tập đã hoàn thành trong học phần. Mỗi dự án nêu rõ mục tiêu, tóm tắt quá trình thực hiện và đính kèm sản phẩm cuối cùng (file PDF).</p>
+  </div></div>
+  <div class="wrap" style="padding-top:40px">
+    <div class="proj" id="projList"></div>
+  </div>
+</section>
+
+<!-- ================= SUMMARY ================= -->
+<section class="page" id="summary">
+  <div class="band"><div class="wrap" style="padding-bottom:34px">
+    <span class="eyebrow">03 · Nhìn lại</span>
+    <h2 class="h-sec">Trang Tổng kết</h2>
+    <div class="bar"></div>
+    <p class="lead">Những trải nghiệm, cảm nhận và bài học mình rút ra được sau quá trình thực hiện dự án Portfolio này.</p>
+  </div></div>
+  <div class="wrap" style="padding-top:40px">
+    <div class="sum-grid">
+      <div class="sbox">
+        <div class="emo">💡</div>
+        <h4>Kiến thức & kỹ năng nổi bật</h4>
+        <p>Mình đã biết cách quản lý tệp tin – thư mục khoa học, tìm kiếm và <b>đánh giá độ tin cậy</b> của nguồn học thuật, viết prompt hiệu quả cho công cụ AI, và sử dụng AI tạo sinh (ChatGPT, DALL·E, Canva) để sáng tạo nội dung.</p>
+      </div>
+      <div class="sbox">
+        <div class="emo">🤝</div>
+        <h4>Trải nghiệm đáng nhớ nhất</h4>
+        <p>Ấn tượng nhất là khi cùng <b>Nhóm 23</b> làm việc trực tuyến trên Google Docs & Drive: chỉnh sửa cùng lúc, tự động lưu, làm việc mọi lúc mọi nơi – cảm giác cộng tác thật sự trong môi trường số.</p>
+      </div>
+      <div class="sbox">
+        <div class="emo">⛰️</div>
+        <h4>Thách thức đã vượt qua</h4>
+        <p>Khó khăn lớn nhất là khi nhiều người cùng chỉnh sửa một tài liệu dễ gây rối nội dung, và việc <b>kiểm chứng thông tin do AI tạo ra</b> trước khi dùng. Mình học cách thống nhất quy tắc chung với nhóm và luôn đối chiếu nguồn.</p>
+      </div>
+      <div class="quote">
+        <p>“Portfolio không chỉ là nơi lưu lại sản phẩm, mà còn giúp mình nhìn thấy sự tiến bộ của bản thân qua từng bài học – từ thao tác máy tính cơ bản đến sử dụng AI một cách có trách nhiệm.”</p>
+        <span>— Trần Thùy Anh</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  © 2026 · Portfolio cá nhân <b>Trần Thùy Anh</b> — Học phần Nhập môn Công nghệ số · Đại học Kinh tế – ĐHQGHN
+</footer>
+
+<!-- PDF MODAL -->
+<div class="modal" id="modal">
+  <div class="modal-inner">
+    <div class="modal-bar">
+      <span id="modalTitle">Sản phẩm</span>
+      <button onclick="closeModal()">✕ Đóng</button>
+    </div>
+    <iframe id="modalFrame" src=""></iframe>
+  </div>
+</div>
+
+<script>
+/* ------- data ------- */
+const projects = [
+  { bt:"Bài tập 1", bai:"Bài 1", lesson:"Máy tính và các thiết bị ngoại vi",
+    title:"Thao tác cơ bản với tệp tin và thư mục",
+    goal:"Làm quen và sử dụng thành thạo File Explorer để tổ chức, quản lý dữ liệu trên máy tính.",
+    process:"Mở File Explorer (Windows + E), truy cập ổ đĩa, tạo thư mục ThucHanh_TranThuyAnh, sao chép – di chuyển – đổi tên – nén và giải nén tệp tin, sắp xếp dữ liệu khoa học.",
+    file:"Bai1_Thao-tac-co-ban-voi-tep-tin-va-thu-muc.pdf" },
+  { bt:"Bài tập 2", bai:"Bài 2", lesson:"Khai thác dữ liệu và thông tin",
+    title:"Tìm kiếm và đánh giá thông tin học thuật",
+    goal:"Biết cách tìm kiếm tài liệu học thuật và đánh giá mức độ tin cậy của các nguồn thông tin.",
+    process:"Chọn chủ đề “Ứng dụng AI trong giáo dục đại học”, tra cứu nhiều loại nguồn, lập bảng đánh giá theo tác giả, phương pháp nghiên cứu, số lượt trích dẫn và tính cập nhật để xếp loại độ tin cậy.",
+    file:"Bai2_Tim-kiem-va-danh-gia-thong-tin-hoc-thuat.pdf" },
+  { bt:"Bài tập 2", bai:"Bài 3", lesson:"Tổng quan về trí tuệ nhân tạo",
+    title:"Viết prompt hiệu quả cho các tác vụ học tập",
+    goal:"Hiểu cách hoạt động của AI và luyện viết prompt để khai thác công cụ AI hiệu quả.",
+    process:"Thực hành nhiều phiên bản prompt (cơ bản → nâng cao) cho các tác vụ: tóm tắt tài liệu, dịch, giải thích khái niệm; so sánh kết quả và rút ra nguyên tắc viết prompt rõ ràng, có ngữ cảnh.",
+    file:"Bai3_Viet-prompt-hieu-qua-cho-cac-tac-vu-hop-tac.pdf" },
+  { bt:"Bài tập 3", bai:"Bài 4", lesson:"Giao tiếp và hợp tác trong môi trường số",
+    title:"Sử dụng công cụ hợp tác trực tuyến cho dự án nhóm",
+    goal:"Ứng dụng các công cụ trực tuyến để giao tiếp và làm việc nhóm hiệu quả trên môi trường số.",
+    process:"Cùng Nhóm 23 soạn thảo tài liệu chung trên Google Docs, lưu trữ – chia sẻ tệp qua Google Drive; ghi nhận hiệu quả, thách thức khi chỉnh sửa đồng thời và cách nhóm thống nhất giải quyết.",
+    file:"Bai4_Su-dung-cong-cu-hop-tac-truc-tuyen-cho-du-an-nhom.pdf" },
+  { bt:"Bài tập 2", bai:"Bài 5", lesson:"Sáng tạo nội dung số",
+    title:"Sử dụng AI tạo sinh để hỗ trợ sáng tạo nội dung",
+    goal:"Vận dụng AI tạo sinh để thiết kế một sản phẩm nội dung số hoàn chỉnh.",
+    process:"Thực hiện một infographic chủ đề “AI trong học tập” bằng 3 công cụ: ChatGPT (viết nội dung), DALL·E (tạo hình ảnh minh họa) và Canva AI (thiết kế bố cục, màu sắc).",
+    file:"Bai5_Su-dung-AI-tao-sinh-de-ho-tro-sang-tao-noi-dung.pdf" },
+  { bt:"Bài tập 4", bai:"Bài 6", lesson:"An toàn và liêm chính học thuật trong môi trường số",
+    title:"Sử dụng AI có trách nhiệm trong học tập và nghiên cứu",
+    goal:"Nhận thức về đạo đức, liêm chính học thuật khi sử dụng AI trong học tập, nghiên cứu.",
+    process:"Nghiên cứu Khung năng lực AI của Trường ĐH KHXH&NV (USSH) và quy định của Bộ GD&ĐT; rút ra nguyên tắc dùng AI minh bạch, kiểm chứng thông tin và tự chịu trách nhiệm về bài làm.",
+    file:"Bai6_Su-dung-AI-co-trach-nhiem-trong-hoc-tap-va-nghien-cuu.pdf" }
+];
+
+const list = document.getElementById('projList');
+list.innerHTML = projects.map((p,i)=>`
+  <article class="pcard">
+    <div class="num"><span class="b">${p.bt}</span><span class="n">${i+1}</span></div>
+    <div class="pbody">
+      <span class="tag">${p.bai} · ${p.lesson}</span>
+      <h3>${p.title}</h3>
+      <div class="pmeta">
+        <p><span class="k">🎯 Mục tiêu:</span> ${p.goal}</p>
+        <p><span class="k">🛠️ Quá trình thực hiện:</span> ${p.process}</p>
+      </div>
+      <a class="btn-pdf" href="${p.file}" target="_blank">📄 Tải sản phẩm (PDF)</a>
+      <a class="btn-pdf btn-view" href="#" onclick="openModal('${p.file}','${p.title.replace(/'/g,"")}');return false;">👁 Xem nhanh</a>
+    </div>
+  </article>`).join('');
+
+/* ------- navigation ------- */
+function go(id){
+  document.querySelectorAll('.page').forEach(s=>s.classList.remove('show'));
+  document.getElementById(id).classList.add('show');
+  document.querySelectorAll('.menu button').forEach(b=>b.classList.toggle('active', b.dataset.p===id));
+  document.getElementById('menu').classList.remove('open');
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+document.querySelectorAll('[data-p]').forEach(b=>b.addEventListener('click',()=>go(b.dataset.p)));
+
+/* ------- modal ------- */
+function openModal(src,title){
+  document.getElementById('modalFrame').src=src;
+  document.getElementById('modalTitle').textContent=title;
+  document.getElementById('modal').classList.add('open');
+}
+function closeModal(){
+  document.getElementById('modal').classList.remove('open');
+  document.getElementById('modalFrame').src='';
+}
+document.getElementById('modal').addEventListener('click',e=>{if(e.target.id==='modal')closeModal();});
+</script>
+</body>
+</html>
